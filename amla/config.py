@@ -9,7 +9,7 @@ replace it or set the environment variable before producing final results.
 """
 import os
 
-DEFAULT_STUDENT_ID = "4719"  # PLACEHOLDER, not the real ID
+DEFAULT_STUDENT_ID = "2917"  # last four digits of the student ID
 
 
 def variant(student_id=None):
