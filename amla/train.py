@@ -63,7 +63,8 @@ def accuracy(model, X, y):
 
 
 def train(model, opt, X, y, epochs, batch_size, rng, weight_decay=0.0,
-          scheduler=None, X_val=None, y_val=None, log=None, bn_recal=True):
+          scheduler=None, X_val=None, y_val=None, log=None, bn_recal=True,
+          augment=None):
     """Train and return a history dict with per-epoch loss and accuracies.
 
     If bn_recal is True, BatchNorm statistics are recalibrated on the training
@@ -76,6 +77,8 @@ def train(model, opt, X, y, epochs, batch_size, rng, weight_decay=0.0,
         total_loss, correct = 0.0, 0
         for idx in batches(X.shape[0], batch_size, rng):
             xb, yb = X[idx], y[idx]
+            if augment is not None:
+                xb = augment(xb, rng)
             model.zero_grad()
             logits = model.forward(xb)
             loss, dlogits = softmax_with_cross_entropy(logits, yb)
