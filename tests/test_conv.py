@@ -73,6 +73,26 @@ def test_conv_matches_torch():
     assert np.max(np.abs(layer.b.grad - bt.grad.numpy())) < 1e-6
 
 
+def test_batchnorm2d_gradients():
+    from amla.conv import BatchNorm2d
+
+    rng = np.random.default_rng(4)
+    layer = BatchNorm2d(3)
+    layer.bn.gamma.value = rng.standard_normal(3)
+    layer.bn.beta.value = rng.standard_normal(3)
+    errs = _check(layer, rng.standard_normal((4, 3, 6, 6)), rng)
+    assert max(errs.values()) < 1e-5, errs
+
+
+def test_augment_shapes_and_identity():
+    from amla.augment import augment, random_shift
+
+    rng = np.random.default_rng(5)
+    x = rng.standard_normal((4, 3, 8, 8))
+    assert augment(x, rng).shape == x.shape
+    assert np.allclose(random_shift(x, 0, rng), x)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

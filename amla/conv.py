@@ -111,6 +111,34 @@ class MaxPool2d(Layer):
         return dx.reshape(n, c, h, w)
 
 
+class BatchNorm2d(Layer):
+    """Per-channel batch norm for (N, C, H, W): reuses BatchNorm1d on (N*H*W, C)."""
+
+    def __init__(self, c, momentum=0.1, eps=1e-5):
+        from amla.layers import BatchNorm1d
+
+        self.bn = BatchNorm1d(c, momentum=momentum, eps=eps)
+
+    def params(self):
+        return self.bn.params()
+
+    def train(self):
+        self.bn.train()
+
+    def eval(self):
+        self.bn.eval()
+
+    def forward(self, x):
+        n, c, h, w = x.shape
+        y = self.bn.forward(x.transpose(0, 2, 3, 1).reshape(-1, c))
+        return y.reshape(n, h, w, c).transpose(0, 3, 1, 2)
+
+    def backward(self, dout):
+        n, c, h, w = dout.shape
+        dx = self.bn.backward(dout.transpose(0, 2, 3, 1).reshape(-1, c))
+        return dx.reshape(n, h, w, c).transpose(0, 3, 1, 2)
+
+
 class Flatten(Layer):
     def __init__(self):
         self._shape = None
