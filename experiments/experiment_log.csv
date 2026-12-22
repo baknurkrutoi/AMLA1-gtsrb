@@ -11,3 +11,4 @@ date,run,config,val_acc,test_acc,train_time_s
 2026-12-22T19:44:35,B4 moons 1x32,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [32]}",0.9750,,1.6
 2026-12-22T19:44:40,B4 moons 1x128,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [128]}",0.9700,,4.2
 2026-12-22T19:44:43,B4 moons 2x16,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [16, 16]}",0.9750,,2.0
+2026-12-22T20:26:39,B2.3 cnn,"{""arch"": ""conv24-conv48-conv96-fc256-fc43 + BN"", ""augment"": ""shift2+brightness/contrast"", ""batch"": 128, ""dropout"": 0.3, ""epochs"": 15, ""lr"": 0.001, ""optimizer"": ""adam"", ""schedule"": ""cosine"", ""seed"": 2917, ""split"": ""track""}",0.9107,0.9227,2728.6
