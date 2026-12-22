@@ -7,3 +7,7 @@ date,run,config,val_acc,test_acc,train_time_s
 2026-12-22T19:30:59,B1.4 overfit 32,"{""H"": 170, ""batch"": 32, ""dropout"": 0.0, ""epochs"": 20, ""lr"": 0.01, ""n"": 32, ""seed"": 2917}",1.0000,,0.4
 2026-12-22T19:31:02,B1.4 overfit 32,"{""H"": 170, ""batch"": 8, ""dropout"": 0.0, ""epochs"": 20, ""lr"": 0.01, ""n"": 32, ""seed"": 2917}",0.9688,,1.4
 2026-12-22T19:34:10,B1.5 main,"{""H"": 170, ""batch"": 128, ""dropout"": 0.3, ""epochs"": 40, ""lr"": 0.001, ""optimizer"": ""adam"", ""schedule"": ""cosine"", ""seed"": 2917, ""split"": ""track""}",0.8511,0.8536,180.3
+2026-12-22T19:44:34,B4 moons 1x8,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [8]}",0.9700,,1.0
+2026-12-22T19:44:35,B4 moons 1x32,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [32]}",0.9750,,1.6
+2026-12-22T19:44:40,B4 moons 1x128,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [128]}",0.9700,,4.2
+2026-12-22T19:44:43,B4 moons 2x16,"{""batch"": 32, ""epochs"": 200, ""lr"": 0.01, ""optimizer"": ""adam"", ""seed"": 2917, ""widths"": [16, 16]}",0.9750,,2.0
