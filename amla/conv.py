@@ -32,16 +32,13 @@ def col2im(cols, x_shape, kh, kw, stride=1, pad=0):
     wo = _out_size(w, kw, stride, pad)
     hp, wp = h + 2 * pad, w + 2 * pad
     d6 = cols.reshape(n, ho, wo, c, kh, kw)
-    oh = (np.arange(ho) * stride)[None, :, None, None, None, None]
-    ow = (np.arange(wo) * stride)[None, None, :, None, None, None]
-    ki = np.arange(kh)[None, None, None, None, :, None]
-    kj = np.arange(kw)[None, None, None, None, None, :]
-    rows = oh + ki  # (1,Ho,1,1,kh,1)
-    colsidx = ow + kj  # (1,1,Wo,1,1,kw)
-    ni = np.arange(n)[:, None, None, None, None, None]
-    ci = np.arange(c)[None, None, None, :, None, None]
     dxp = np.zeros((n, c, hp, wp))
-    np.add.at(dxp, (ni, ci, rows, colsidx), d6)
+    # Loop over the kh*kw kernel offsets only (not over pixels); each offset is a
+    # strided slice-add, which is much faster than np.add.at with index arrays.
+    for i in range(kh):
+        for j in range(kw):
+            dxp[:, :, i:i + stride * (ho - 1) + 1:stride, j:j + stride * (wo - 1) + 1:stride] += \
+                d6[:, :, :, :, i, j].transpose(0, 3, 1, 2)
     if pad:
         return dxp[:, :, pad:-pad, pad:-pad]
     return dxp
